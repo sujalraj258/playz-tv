@@ -8,8 +8,8 @@
   "scripts": {
     "dev": "concurrently -k \"vite\" \"wait-on tcp:5173 && tsc -p tsconfig.electron.json && electron .\"",
     "build": "tsc --noEmit && vite build && tsc -p tsconfig.electron.json",
-    "build:win": "npm run build && electron-builder --win",
-    "build:win-dir": "npm run build && electron-builder --win --dir",
+    "build:win": "npm run build && electron-builder --win --publish never",
+    "build:win-dir": "npm run build && electron-builder --win --dir --publish never",
     "test": "vitest run",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit"
   },
@@ -58,10 +58,13 @@
           "arch": ["x64"]
         }
       ],
-      "icon": "build/icon.png",
-      "artifactName": "Playz-TV-${version}-${arch}.${ext}"
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "Playz-TV-Portable-${version}-${arch}.${ext}"
     },
     "nsis": {
+      "artifactName": "Playz-TV-Setup-${version}-${arch}.${ext}",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
